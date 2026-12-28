@@ -13,12 +13,12 @@ const acc = (i, C, n) => { const a = j.accessors[i], v = j.bufferViews[a.bufferV
 
 // Fiesta Mk5/Mk6 materyal renkleri: [r, g, b, parlaklık, alfa, metal, hata payı(m)]
 const L = {
-  carpaint:    [.90, .92, .95, .95, 1, .35, .0006], // Açık Parlak Gümüş Gri
+  carpaint:    [.94, .95, .97, .90, 1, .22, .0006], // Çok Açık Parlak Gümüş Gri
   windowglass: [.01, .015, .02, .6, 1, 0, .0003],
   tire:        [.03, .03, .035, .15, 1, 0, .003],
-  rim:         [.68, .70, .72, 1.1, 1, 1, .002],
+  rim:         [.75, .77, .80, 1.0, 1, .45, .002],
   black:       [.04, .04, .045, .45, 1, 0, .003],
-  detail:      [.45, .47, .50, .8, 1, 0, .003],
+  detail:      [.55, .57, .60, .85, 1, .15, .003],
 }
 
 const mapMat = (name) => {
