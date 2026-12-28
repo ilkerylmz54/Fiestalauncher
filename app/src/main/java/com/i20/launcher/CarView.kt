@@ -160,7 +160,7 @@ class CarView(c: Context) : GLSurfaceView(c) {
         private val proj = FloatArray(16); private val view = FloatArray(16); private val model = FloatArray(16)
         private val pv = FloatArray(16); private val mvp = FloatArray(16); private val eye = FloatArray(3)
         private var aspect = 1.78f; private var far = 0f
-        @Volatile var plate = ""
+        @Volatile var plate = "07 BPE 07"
         private var plateDrawn: String? = null; private var plateTex = 0; private var plateBuf = 0; private var tag = 0
         private var post = 0; private var glow = 0
         private var w = 0; private var h = 0; private var fw = 0; private var fh = 0; private var ss = 0f
@@ -172,9 +172,11 @@ class CarView(c: Context) : GLSurfaceView(c) {
             tag = program(TAG_V, SKY + TAG_F); post = program(FLAT_V, POST_F); glow = program(GLOW_V, GLOW_F)
             car = program(CAR_V, CAR_F); flat = program(FLAT_V, SKY + FLAT_F)
             lo = load("car_lo.bin")
-            // Ön ve arka plaka köşeleri: konum xyz, doku uv (52x11 cm)
-            val f = floatArrayOf(2.013f,.421f,.26f,0f,1f, 2.013f,.421f,-.26f,1f,1f, 2.013f,.531f,.26f,0f,0f, 2.013f,.531f,-.26f,1f,0f,
-                -2.009f,.459f,-.26f,0f,1f, -2.009f,.459f,.26f,1f,1f, -1.983f,.568f,-.26f,0f,0f, -1.983f,.568f,.26f,1f,0f)
+            // Ön ve arka plaka köşeleri: konum xyz, doku uv (52x11 cm) - Fiesta Mk6
+            val f = floatArrayOf(
+                1.88f, .24f, .24f, 0f, 1f,  1.88f, .24f, -.24f, 1f, 1f,  1.88f, .34f, .24f, 0f, 0f,  1.88f, .34f, -.24f, 1f, 0f,
+               -1.88f, .44f, -.24f, 0f, 1f, -1.88f, .44f, .24f, 1f, 1f, -1.86f, .54f, -.24f, 0f, 0f, -1.86f, .54f, .24f, 1f, 0f
+            )
             val fb = ByteBuffer.allocate(f.size * 4).order(ByteOrder.nativeOrder()); f.forEach { fb.putFloat(it) }
             plateBuf = buffer(GLES20.GL_ARRAY_BUFFER, fb.array())
             val q = ByteBuffer.allocate(32).order(ByteOrder.nativeOrder())
@@ -278,10 +280,10 @@ class CarView(c: Context) : GLSurfaceView(c) {
             GLES20.glUseProgram(glow)
             GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, quad); GLES20.glVertexAttribPointer(0, 2, GLES20.GL_FLOAT, false, 8, 0)
             val drl = .22f + .38f * n
-            for (z in floatArrayOf(.683f, -.683f)) {
-                if (lamp > 0f) flare(1.71f, .717f, z, 1f, .62f + .75f * flash, 1f, .97f, .90f, lamp * (1f + .5f * flash))
-                flare(1.80f, .650f, z, 1f, .26f, .90f, .95f, 1f, drl * intro)
-                if (lamp > 0f) flare(-1.72f, .97f, z * 1.02f, -1f, .42f, 1f, .10f, .08f, lamp * .75f)
+            for (z in floatArrayOf(.58f, -.58f)) {
+                if (lamp > 0f) flare(1.62f, .56f, z, 1f, .58f + .65f * flash, 1f, .97f, .90f, lamp * (1f + .5f * flash))
+                flare(1.70f, .52f, z, 1f, .22f, .90f, .95f, 1f, drl * intro)
+                if (lamp > 0f) flare(-1.66f, .78f, z * 1.05f, -1f, .38f, 1f, .10f, .08f, lamp * .75f)
             }
             GLES20.glBlendFuncSeparate(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA, GLES20.GL_ONE, GLES20.GL_ONE_MINUS_SRC_ALPHA)
         }
