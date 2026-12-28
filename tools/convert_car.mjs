@@ -13,7 +13,7 @@ const acc = (i, C, n) => { const a = j.accessors[i], v = j.bufferViews[a.bufferV
 
 // Fiesta Mk5/Mk6 materyal renkleri: [r, g, b, parlaklık, alfa, metal, hata payı(m)]
 const L = {
-  carpaint:    [.72, .74, .76, 1.15, 1, 1, .0006], // Gümüş Gri Metalik
+  carpaint:    [.90, .92, .95, .95, 1, .35, .0006], // Açık Parlak Gümüş Gri
   windowglass: [.01, .015, .02, .6, 1, 0, .0003],
   tire:        [.03, .03, .035, .15, 1, 0, .003],
   rim:         [.68, .70, .72, 1.1, 1, 1, .002],
