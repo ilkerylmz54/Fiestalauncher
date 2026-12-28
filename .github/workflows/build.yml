@@ -1,4 +1,4 @@
-name: Build APK
+name: Inspect GLB
 
 on:
   workflow_dispatch:
@@ -6,25 +6,18 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build:
+  inspect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
-
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: FiestaLauncher-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: List Materials and Meshes
+        run: |
+          node -e '
+            const fs = require("fs");
+            const b = fs.readFileSync("tools/fiesta.glb");
+            const jl = b.readUInt32LE(12);
+            const j = JSON.parse(b.subarray(20, 20 + jl));
+            console.log("=== MATERYALLER ===");
+            console.log(j.materials.map((m, i) => `${i}: ${m.name}`).join("\n"));
+            console.log("\n=== MESH / PARCA SAYISI ===", j.meshes.length);
+          '
